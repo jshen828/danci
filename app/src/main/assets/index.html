@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>雅思词汇真经</title>
 <meta name="claude:search" content="雅思词汇真经 3611 词的背单词应用，每个词带英式音标、中文释义和英音/美音发音按钮。按每组 50 词分单元学习，可用卡片模式自测认识或不认识，生词自动收进生词本，并支持中英文搜索。IELTS vocabulary flashcards app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c0d);--ink:light-dark(#1a1214,#f3ecec);--mut:light-dark(#6d6366,#b3a7a9);--red:light-dark(#b4232a,#ff6b6f);--band:light-dark(#b4232a,#5a1417);--soft:light-dark(#fbeeee,#241517);--line:light-dark(#eadfe0,#3a2a2c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.ipa{font-family:"Noto Sans","Lucida Sans Unicode","Segoe UI",sans-serif;color:var(--mut)}
+.ipa{font-family:Roboto,"Noto Sans","Segoe UI","Lucida Sans Unicode",sans-serif;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -73,7 +71,7 @@ main{max-width:880px;margin:auto;padding:16px}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
 .rows .w{font-weight:800;font-size:19px}.rows .ipa{font-size:15px;margin-inline-start:8px}
 .rows .d{grid-column:1/-1;font-size:15px}
-.rows .d.hide{filter:blur(6px);cursor:pointer;user-select:none}
+.rows .d.hide{color:transparent;background:var(--soft);border-radius:8px;cursor:pointer;user-select:none}.rows .d.hide .p{color:transparent}
 .rows .b{display:flex;gap:2px}.rows .b button{min-width:44px;padding:0 8px;font-weight:600;font-size:14px}
 .star[aria-pressed=true]{color:var(--red)}
 .k{font-size:12px;color:var(--red);font-weight:600;margin-inline-start:6px}
@@ -95,7 +93,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
 <div><label>默认发音</label><div class="seg" id="acc"><button class="pill" data-a="uk">英音</button><button class="pill" data-a="us">美音</button></div></div>
 <div><label>卡片出现时自动朗读</label><div class="seg" id="auto"><button class="pill" data-o="1">开</button><button class="pill" data-o="0">关</button></div></div>
 <div><label for="rate">朗读语速 <span id="rv"></span></label><input type="range" id="rate" min="0.5" max="1.2" step="0.1"></div>
-<div><label>发音来源</label><p class="note" id="src">在线真人发音（有道词典）优先，联网不可用时自动改用手机自带的英语语音合成。若手机朗读无声，请在系统设置 → 文字转语音 中安装英语语音包。</p></div>
+<div><label>发音来源</label><p class="note" id="src">安卓 App 内置有道词典真人发音（英音、美音），完全离线可用；个别没有录音的词，以及网页版，改用手机自带的英语语音合成。若朗读无声，请在系统设置 → 文字转语音 中安装英语语音包。</p></div>
 <div><button class="pill" id="reset">清空学习记录</button> <span class="note" id="rmsg"></span></div>
 </div></section>
 </main>
@@ -111,7 +109,6 @@ try { Object.assign(S, JSON.parse(localStorage.getItem('ielts-v1') || '{}')); } 
 const save = () => { try { localStorage.setItem('ielts-v1', JSON.stringify(S)); } catch (e) {} };
 
 /* ---------- pronunciation ---------- */
-let onlineOK = true, cur = null;
 function tts(w, a) {
   if (window.AndroidTTS) { try { AndroidTTS.speak(w, a === 'us' ? 'en-US' : 'en-GB', +S.rate); } catch (e) {} return; }
   const ss = window.speechSynthesis; if (!ss) return;
@@ -122,19 +119,17 @@ function tts(w, a) {
   if (v) u.voice = v;
   ss.speak(u);
 }
-function say(w, a) {
+const LOCAL = location.protocol === 'file:';   /* inside the APK: audio files are bundled */
+const player = new Audio();
+function say(i, a) {
   a = a || S.acc;
-  if (cur) { cur.pause(); cur = null; }
-  if (!onlineOK) return tts(w, a);
-  let done = false;
-  const au = new Audio('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(w) + '&type=' + (a === 'us' ? 2 : 1));
-  au.playbackRate = Math.max(0.5, +S.rate);
-  const fail = () => { if (done) return; done = true; onlineOK = false; tts(w, a); };
-  const t = setTimeout(fail, 2500);
-  au.onerror = () => { clearTimeout(t); fail(); };
-  au.onplaying = () => { clearTimeout(t); done = true; };
-  cur = au;
-  au.play().catch(() => { clearTimeout(t); fail(); });
+  const w = W[i][0];
+  player.pause();
+  if (!LOCAL) return tts(w, a);
+  player.onerror = () => tts(w, a);              /* recording missing -> phone TTS */
+  player.src = 'audio/' + a + '/' + i + '.mp3';
+  player.playbackRate = Math.max(0.5, +S.rate);
+  player.play().catch(() => {});
 }
 if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
 
@@ -171,7 +166,7 @@ function card(speak) {
 ${S.shown ? `<div class="def">${fmtDef(d)}</div>` : '<button class="reveal" data-rv>显示释义</button>'}</div>
 <div class="acts"><button class="no" data-ans="0">不认识</button><button class="yes" data-ans="1">认识</button></div>
 <div class="nav2"><button data-mv="-1">‹ 上一个</button><span>${S.idx + 1} / ${ids.length} · 已掌握 ${knownIn(S.unit)}</span><button data-mv="1">下一个 ›</button></div>`;
-  if (speak && +S.auto) say(w);
+  if (speak && +S.auto) say(i);
 }
 function list() {
   $('v-list').innerHTML = `<div class="hd"><h2>第 ${S.unit + 1} 单元</h2><div class="seg"><button class="pill${S.hide ? ' on' : ''}" data-hide>${S.hide ? '显示释义' : '遮住释义'}</button> <button class="pill" data-go="units">换单元</button></div></div>
@@ -211,10 +206,10 @@ document.querySelector('main').onclick = e => {
   if (b.classList.contains('hide')) { b.classList.remove('hide'); return; }
   if ('u' in d) { S.unit = +d.u; S.idx = 0; S.shown = 0; show('card', true); }
   else if ('go' in d) show(d.go, d.go === 'card');
-  else if ('s' in d) say(W[i][0], d.s);
+  else if ('s' in d) say(i, d.s);
   else if ('t' in d) { S.star[i] ? delete S.star[i] : S.star[i] = 1; b.setAttribute('aria-pressed', !!S.star[i]); save(); stats(); }
   else if ('hide' in d) { S.hide = S.hide ? 0 : 1; save(); list(); }
-  else if ('cs' in d) say(W[unitWords(S.unit)[S.idx]][0], d.cs);
+  else if ('cs' in d) say(unitWords(S.unit)[S.idx], d.cs);
   else if ('ct' in d) { const k = unitWords(S.unit)[S.idx]; S.star[k] ? delete S.star[k] : S.star[k] = 1; save(); stats(); card(false); }
   else if ('rv' in d) { S.shown = 1; card(false); }
   else if ('ans' in d) {
@@ -234,7 +229,7 @@ document.querySelector('main').onclick = e => {
   }
 };
 $('rate').oninput = e => { S.rate = +e.target.value; $('rv').textContent = S.rate.toFixed(1) + '×'; save(); };
-$('q').oninput = search;
+let qt; $('q').oninput = () => { clearTimeout(qt); qt = setTimeout(search, 150); };
 addEventListener('keydown', e => {
   if (S.view !== 'card' || e.target.tagName === 'INPUT') return;
   const m = {ArrowRight: '[data-mv="1"]', ArrowLeft: '[data-mv="-1"]', ' ': '[data-cs="' + S.acc + '"]', Enter: '[data-rv]'}[e.key];
