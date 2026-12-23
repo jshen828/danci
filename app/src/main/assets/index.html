@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思词汇真经</title>
+<meta name="claude:search" content="雅思词汇真经 3611 词的背单词应用，每个词带英式音标、中文释义和英音/美音发音按钮。按每组 50 词分单元学习，可用卡片模式自测认识或不认识，生词自动收进生词本，并支持中英文搜索。IELTS vocabulary flashcards app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c0d);--ink:light-dark(#1a1214,#f3ecec);--mut:light-dark(#6d6366,#b3a7a9);--red:light-dark(#b4232a,#ff6b6f);--band:light-dark(#b4232a,#5a1417);--soft:light-dark(#fbeeee,#241517);--line:light-dark(#eadfe0,#3a2a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ipa{font-family:"Noto Sans","Lucida Sans Unicode","Segoe UI",sans-serif;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff;padding:18px 16px 20px}
+header .in{max-width:880px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 0;opacity:.85;font-size:15px}
+.stats{display:flex;gap:18px;font-size:14px}.stats b{display:block;font-size:24px;line-height:1.1}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:auto;display:flex;gap:4px;padding:6px 10px;overflow-x:auto}
+nav button{padding:0 14px;white-space:nowrap;font-weight:600;color:var(--mut)}
+nav button[aria-pressed=true]{background:var(--soft);color:var(--red)}
+main{max-width:880px;margin:auto;padding:16px}
+</style>
+<header><div class="in"><div><h1>雅思词汇真经</h1><p>3,611 词 · 英式音标 · 英音 / 美音朗读</p></div>
+<div class="stats"><div><b id="sKnown">0</b>已掌握</div><div><b id="sNew">0</b>生词本</div></div></div></header>
+<nav><div class="in" id="tabs">
+<button data-v="units" aria-pressed="true">单元</button><button data-v="card">卡片背词</button><button data-v="list">单词列表</button><button data-v="book">生词本</button><button data-v="search">搜索</button><button data-v="set">设置</button>
+</div></nav>
+
+<style>
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.unit{text-align:start;padding:12px 14px;background:var(--soft);display:block;width:100%}
+.unit b{display:block;font-size:17px}.unit small{color:var(--mut);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.unit[aria-current=true]{outline:2px solid var(--red)}
+.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.hd h2{margin:0;font-size:22px}
+.pill{padding:0 14px;background:var(--soft);font-weight:600;font-size:15px}
+.pill.on{background:var(--red);color:#fff}
+</style>
+<section id="v-units"></section>
+
+<style>
+.card{border:2px solid var(--line);border-radius:20px;padding:28px 18px;text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.card .w{font-size:clamp(36px,10vw,56px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.card .ipa{font-size:20px}
+.spk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.spk button{padding:0 18px;background:var(--soft);font-weight:600}
+.spk button span{color:var(--red)}
+.def{font-size:17px;text-align:start;max-width:600px;margin:6px auto 0;white-space:pre-line}
+.def .p{color:var(--red);font-weight:600}
+.reveal{background:var(--soft);padding:0 22px;font-weight:600;margin:auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts button{font-weight:800;font-size:17px;min-height:56px}
+.no{background:var(--soft);color:var(--red)}.yes{background:var(--red);color:#fff}
+.nav2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mut);font-size:14px}
+.nav2 button{padding:0 14px}
+</style>
+<section id="v-card" hidden></section>
+
+<style>
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.rows .w{font-weight:800;font-size:19px}.rows .ipa{font-size:15px;margin-inline-start:8px}
+.rows .d{grid-column:1/-1;font-size:15px}
+.rows .d.hide{filter:blur(6px);cursor:pointer;user-select:none}
+.rows .b{display:flex;gap:2px}.rows .b button{min-width:44px;padding:0 8px;font-weight:600;font-size:14px}
+.star[aria-pressed=true]{color:var(--red)}
+.k{font-size:12px;color:var(--red);font-weight:600;margin-inline-start:6px}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.empty{color:var(--mut);padding:30px 0;text-align:center}
+.note{color:var(--mut);font-size:14px}
+</style>
+<section id="v-list" hidden></section>
+<section id="v-book" hidden></section>
+<section id="v-search" hidden><input type="search" id="q" placeholder="输入英文或中文，如 climate / 气候" autocomplete="off"><ul class="rows" id="sres"></ul></section>
+
+<style>
+.set{display:grid;gap:18px;max-width:520px}
+.set label{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
+</style>
+<section id="v-set" hidden><div class="set">
+<div><label>默认发音</label><div class="seg" id="acc"><button class="pill" data-a="uk">英音</button><button class="pill" data-a="us">美音</button></div></div>
+<div><label>卡片出现时自动朗读</label><div class="seg" id="auto"><button class="pill" data-o="1">开</button><button class="pill" data-o="0">关</button></div></div>
+<div><label for="rate">朗读语速 <span id="rv"></span></label><input type="range" id="rate" min="0.5" max="1.2" step="0.1"></div>
+<div><label>发音来源</label><p class="note" id="src">在线真人发音（有道词典）优先，联网不可用时自动改用手机自带的英语语音合成。若手机朗读无声，请在系统设置 → 文字转语音 中安装英语语音包。</p></div>
+<div><button class="pill" id="reset">清空学习记录</button> <span class="note" id="rmsg"></span></div>
+</div></section>
+</main>
+
+<script src="words.js"></script>
+<script>
+{
+const W = window.WORDS || [], N = 50, U = Math.ceil(W.length / N);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S = {unit:0, idx:0, view:'units', known:{}, star:{}, acc:'uk', auto:1, rate:0.9, hide:0, shown:0};
+try { Object.assign(S, JSON.parse(localStorage.getItem('ielts-v1') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('ielts-v1', JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- pronunciation ---------- */
+let onlineOK = true, cur = null;
+function tts(w, a) {
+  if (window.AndroidTTS) { try { AndroidTTS.speak(w, a === 'us' ? 'en-US' : 'en-GB', +S.rate); } catch (e) {} return; }
+  const ss = window.speechSynthesis; if (!ss) return;
+  ss.cancel();
+  const u = new SpeechSynthesisUtterance(w), lang = a === 'us' ? 'en-US' : 'en-GB';
+  u.lang = lang; u.rate = +S.rate;
+  const v = ss.getVoices().find(x => x.lang.replace('_','-') === lang) || ss.getVoices().find(x => /^en/i.test(x.lang));
+  if (v) u.voice = v;
+  ss.speak(u);
+}
+function say(w, a) {
+  a = a || S.acc;
+  if (cur) { cur.pause(); cur = null; }
+  if (!onlineOK) return tts(w, a);
+  let done = false;
+  const au = new Audio('https://dict.youdao.com/dictvoice?audio=' + encodeURIComponent(w) + '&type=' + (a === 'us' ? 2 : 1));
+  au.playbackRate = Math.max(0.5, +S.rate);
+  const fail = () => { if (done) return; done = true; onlineOK = false; tts(w, a); };
+  const t = setTimeout(fail, 2500);
+  au.onerror = () => { clearTimeout(t); fail(); };
+  au.onplaying = () => { clearTimeout(t); done = true; };
+  cur = au;
+  au.play().catch(() => { clearTimeout(t); fail(); });
+}
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+
+/* ---------- helpers ---------- */
+const fmtDef = d => esc(d).replace(/(^|; )((?:n|v|vi|vt|adj|adv|prep|interj|det|num|pron|conj|abbr)\.)/g, (m, s, p) => (s ? '\n' : '') + '<span class="p">' + p + '</span>');
+const unitWords = u => W.slice(u * N, u * N + N).map((r, k) => u * N + k);
+const knownIn = u => unitWords(u).filter(i => S.known[i]).length;
+function stats() {
+  $('sKnown').textContent = Object.keys(S.known).length;
+  $('sNew').textContent = Object.keys(S.star).length;
+}
+const row = i => {
+  const [w, p, d] = W[i];
+  return `<li data-i="${i}"><div><span class="w">${esc(w)}</span><span class="ipa">/${esc(p)}/</span>${S.known[i] ? '<span class="k">已掌握</span>' : ''}</div>
+<div class="b"><button data-s="uk" aria-label="英音">英</button><button data-s="us" aria-label="美音">美</button><button class="star" data-t aria-pressed="${!!S.star[i]}" aria-label="加入生词本">★</button></div>
+<div class="d${S.hide ? ' hide' : ''}">${fmtDef(d)}</div></li>`;
+};
+
+/* ---------- views ---------- */
+function units() {
+  $('v-units').innerHTML = `<div class="hd"><h2>${U} 个单元 · 每单元 ${N} 词</h2><button class="pill on" data-go="card">继续：第 ${S.unit + 1} 单元</button></div><div class="units">` +
+    Array.from({length: U}, (_, u) => {
+      const ids = unitWords(u), k = knownIn(u);
+      return `<button class="unit" data-u="${u}" aria-current="${u === S.unit}"><b>第 ${u + 1} 单元</b><small>${esc(W[ids[0]][0])} … ${esc(W[ids[ids.length - 1]][0])}</small><div class="bar"><i style="width:${k / ids.length * 100}%"></i></div><small>${k}/${ids.length} 已掌握</small></button>`;
+    }).join('') + '</div>';
+}
+function card(speak) {
+  const ids = unitWords(S.unit);
+  if (S.idx >= ids.length) S.idx = 0;
+  const i = ids[S.idx], [w, p, d] = W[i];
+  $('v-card').innerHTML = `<div class="hd"><h2>第 ${S.unit + 1} 单元</h2><button class="pill" data-go="units">换单元</button></div>
+<div class="card"><div class="w">${esc(w)}</div><div class="ipa">/${esc(p)}/</div>
+<div class="spk"><button data-cs="uk"><span>▶</span> 英音</button><button data-cs="us"><span>▶</span> 美音</button><button class="star" data-ct aria-pressed="${!!S.star[i]}">★ 生词本</button></div>
+${S.shown ? `<div class="def">${fmtDef(d)}</div>` : '<button class="reveal" data-rv>显示释义</button>'}</div>
+<div class="acts"><button class="no" data-ans="0">不认识</button><button class="yes" data-ans="1">认识</button></div>
+<div class="nav2"><button data-mv="-1">‹ 上一个</button><span>${S.idx + 1} / ${ids.length} · 已掌握 ${knownIn(S.unit)}</span><button data-mv="1">下一个 ›</button></div>`;
+  if (speak && +S.auto) say(w);
+}
+function list() {
+  $('v-list').innerHTML = `<div class="hd"><h2>第 ${S.unit + 1} 单元</h2><div class="seg"><button class="pill${S.hide ? ' on' : ''}" data-hide>${S.hide ? '显示释义' : '遮住释义'}</button> <button class="pill" data-go="units">换单元</button></div></div>
+<p class="note">遮住释义后，点一下模糊的释义即可查看。</p><ul class="rows">${unitWords(S.unit).map(row).join('')}</ul>`;
+}
+function book() {
+  const ids = Object.keys(S.star).map(Number).sort((a, b) => a - b);
+  $('v-book').innerHTML = `<div class="hd"><h2>生词本 · ${ids.length} 词</h2></div>` +
+    (ids.length ? `<ul class="rows">${ids.map(row).join('')}</ul>` : '<p class="empty">卡片背词时点“不认识”或 ★，单词会收进这里。</p>');
+}
+function search() {
+  const q = $('q').value.trim().toLowerCase();
+  if (!q) { $('sres').innerHTML = '<p class="empty">共 3,611 词，输入即可查找。</p>'; return; }
+  const hits = [];
+  for (let i = 0; i < W.length && hits.length < 80; i++) if (W[i][0].toLowerCase().startsWith(q)) hits.push(i);
+  for (let i = 0; i < W.length && hits.length < 80; i++) if (!hits.includes(i) && (W[i][0].toLowerCase().includes(q) || W[i][2].includes(q))) hits.push(i);
+  $('sres').innerHTML = hits.length ? hits.map(row).join('') : '<p class="empty">没有找到</p>';
+}
+function settings() {
+  document.querySelectorAll('#acc button').forEach(b => b.classList.toggle('on', b.dataset.a === S.acc));
+  document.querySelectorAll('#auto button').forEach(b => b.classList.toggle('on', b.dataset.o === String(+S.auto)));
+  $('rate').value = S.rate; $('rv').textContent = (+S.rate).toFixed(1) + '×';
+}
+const R = {units, card, list, book, search, set: settings};
+function show(v, speak) {
+  S.view = v; save(); stats();
+  for (const k in R) $('v-' + k).hidden = k !== v;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  R[v](speak);
+}
+
+/* ---------- events ---------- */
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.v, false); };
+document.querySelector('main').onclick = e => {
+  const b = e.target.closest('button, .d.hide'); if (!b) return;
+  const li = b.closest('li'), i = li ? +li.dataset.i : null, d = b.dataset;
+  if (b.classList.contains('hide')) { b.classList.remove('hide'); return; }
+  if ('u' in d) { S.unit = +d.u; S.idx = 0; S.shown = 0; show('card', true); }
+  else if ('go' in d) show(d.go, d.go === 'card');
+  else if ('s' in d) say(W[i][0], d.s);
+  else if ('t' in d) { S.star[i] ? delete S.star[i] : S.star[i] = 1; b.setAttribute('aria-pressed', !!S.star[i]); save(); stats(); }
+  else if ('hide' in d) { S.hide = S.hide ? 0 : 1; save(); list(); }
+  else if ('cs' in d) say(W[unitWords(S.unit)[S.idx]][0], d.cs);
+  else if ('ct' in d) { const k = unitWords(S.unit)[S.idx]; S.star[k] ? delete S.star[k] : S.star[k] = 1; save(); stats(); card(false); }
+  else if ('rv' in d) { S.shown = 1; card(false); }
+  else if ('ans' in d) {
+    const k = unitWords(S.unit)[S.idx];
+    if (+d.ans) S.known[k] = 1; else { delete S.known[k]; S.star[k] = 1; }
+    if (!+d.ans && !S.shown) { S.shown = 1; save(); stats(); card(false); return; }
+    const n = unitWords(S.unit).length;
+    if (S.idx + 1 >= n && S.unit + 1 < U) { S.unit++; S.idx = 0; } else S.idx = (S.idx + 1) % n;
+    S.shown = 0; save(); stats(); card(true);
+  }
+  else if ('mv' in d) { const n = unitWords(S.unit).length; S.idx = (S.idx + +d.mv + n) % n; S.shown = 0; save(); card(true); }
+  else if ('a' in d) { S.acc = d.a; save(); settings(); }
+  else if ('o' in d) { S.auto = +d.o; save(); settings(); }
+  else if (b.id === 'reset') {
+    if (b.dataset.sure) { S.known = {}; S.star = {}; S.idx = 0; save(); stats(); b.dataset.sure = ''; b.textContent = '清空学习记录'; $('rmsg').textContent = '已清空'; }
+    else { b.dataset.sure = 1; b.textContent = '再点一次确认清空'; }
+  }
+};
+$('rate').oninput = e => { S.rate = +e.target.value; $('rv').textContent = S.rate.toFixed(1) + '×'; save(); };
+$('q').oninput = search;
+addEventListener('keydown', e => {
+  if (S.view !== 'card' || e.target.tagName === 'INPUT') return;
+  const m = {ArrowRight: '[data-mv="1"]', ArrowLeft: '[data-mv="-1"]', ' ': '[data-cs="' + S.acc + '"]', Enter: '[data-rv]'}[e.key];
+  const b = m && document.querySelector('#v-card ' + m); if (b) { e.preventDefault(); b.click(); }
+});
+
+if (!W.length) $('v-units').innerHTML = '<p class="empty">词库没有加载成功，请刷新页面。</p>';
+else show(S.view === 'search' ? 'units' : S.view, false);
+}
+</script>
+</body>
+</html>
